@@ -22,7 +22,7 @@
       
       // Custom color configuration - WhatsApp Theme
       const chatConfig = {
-        type: 'popup',                   // Chat type: 'full' or 'popup'
+        type: 'full',                   // Chat type: 'full' or 'popup'
         // Size configuration
         full: {
           width: '800px',               // Full mode width
@@ -49,32 +49,32 @@
         // Chat callback configuration
         onChat: async (message, onStream, sendQuickReply) => {
           // ============================================
-          // CONTOH 1: Simple Response (Tanpa API)
+          // EXAMPLE 1: Simple Response (No API)
           // ============================================
-          // return `Anda mengirim: "${message}". Ini adalah balasan dari onChat!`;
+          // return `You sent: "${message}". This is a reply from onChat!`;
           
           // ============================================
-          // CONTOH 2: Echo Response dengan Delay
+          // EXAMPLE 2: Echo Response with Delay
           // ============================================
           /*
-          // Simulasi API call dengan setTimeout
-          await new Promise(resolve => setTimeout(resolve, 1500)); // Delay 1.5 detik
-          return `🤖 Bot: Anda mengirim pesan "${message}". Saya membalas setelah berpikir sebentar! 😊`;
+          // Simulate API call with setTimeout
+          await new Promise(resolve => setTimeout(resolve, 1500)); // Delay 1.5 seconds
+          return `🤖 Bot: You sent message "${message}". I'm replying after thinking for a moment! 😊`;
           */
           
           // ============================================
-          // CONTOH 5: el.js Object Response (AKTIF)
+          // EXAMPLE 5: el.js Object Response (ACTIVE)
           // ============================================
-          // Simulasi delay API call
-          await new Promise(resolve => setTimeout(resolve, 1500)); // Delay 1.5 detik
+          // Simulate API call delay
+          await new Promise(resolve => setTimeout(resolve, 1500)); // Delay 1.5 seconds
           
-          // Create interactive UI dengan el.js
+          // Create interactive UI with el.js
           const buttonGroup = el('div')
             .css({'display': 'flex', 'flex-direction': 'column', 'gap': '8px', 'margin-top': '12px'});
           
-          // Button 1 - Info Produk
+          // Button 1 - Product Info
           const btnInfo = el('button')
-            .text('ℹ️ Info Produk')
+            .text('ℹ️ Product Info')
             .css({
               'background': '#25D366',
               'color': 'white',
@@ -84,12 +84,12 @@
               'cursor': 'pointer'
             })
             .click(() => {
-              sendQuickReply('Info produk');
+              sendQuickReply('Product info');
             });
           
-          // Button 2 - Lihat Harga
+          // Button 2 - View Price
           const btnHarga = el('button')
-            .text('💰 Lihat Harga')
+            .text('💰 View Price')
             .css({
               'display': 'block',
               'background': '#075E54',
@@ -100,12 +100,12 @@
               'cursor': 'pointer'
             })
             .click(() => {
-              sendQuickReply('Lihat harga');
+              sendQuickReply('View price');
             });
           
-          // Button 3 - Hubungi CS
+          // Button 3 - Contact CS
           const btnCS = el('button')
-            .text('📞 Hubungi CS')
+            .text('📞 Contact CS')
             .css({
               'background': '#128C7E',
               'color': 'white',
@@ -115,7 +115,7 @@
               'cursor': 'pointer'
             })
             .click(() => {
-              sendQuickReply('Hubungi CS');
+              sendQuickReply('Contact CS');
             });
           
           // Assemble buttons
@@ -124,24 +124,24 @@
           // Create main container
           const customUI = el('div').child([
             el('p')
-              .text('Halo! Ada yang bisa saya bantu?')
+              .text('Hello! How can I help you?')
               .css({'margin': '0 0 8px 0', 'font-weight': '500'}),
               el('div').css({'display': 'flex', 'flex-direction': 'column', 'gap': '8px', 'margin-top': '12px'}).child([buttonGroup])
           ]);
           
-          // Return sebagai el.js object
+          // Return as el.js object
           return {
             el: customUI
           };
           
           // ============================================
-          // CONTOH 6: el.js Object Response (INTERACTIVE)
+          // EXAMPLE 6: el.js Object Response (INTERACTIVE)
           // ============================================
           /*
-          // Simulasi delay
+          // Simulate delay
           await new Promise(resolve => setTimeout(resolve, 1500));
           
-          // Create interactive UI dengan el.js
+          // Create interactive UI with el.js
           const buttonGroup = el('div')
             .css({'display': 'flex', 'gap': '8px', 'margin-top': '12px'});
           
@@ -157,12 +157,12 @@
               'cursor': 'pointer'
             })
             .click(() => {
-              window.sendQuickReply('Tampilkan info');
+              sendQuickReply('Show info');
             });
           
           // Button 2
           const btnHelp = el('button')
-            .text('❓ Bantuan')
+            .text('❓ Help')
             .css({
               'background': '#075E54',
               'color': 'white',
@@ -172,12 +172,12 @@
               'cursor': 'pointer'
             })
             .click(() => {
-              window.sendQuickReply('Saya butuh bantuan');
+              sendQuickReply('I need help');
             });
           
           // Button 3
           const btnContact = el('button')
-            .text('📞 Kontak')
+            .text('📞 Contact')
             .css({
               'background': '#128C7E',
               'color': 'white',
@@ -187,7 +187,7 @@
               'cursor': 'pointer'
             })
             .click(() => {
-              window.sendQuickReply('Hubungi kami');
+              sendQuickReply('Contact us');
             });
           
           // Assemble buttons
@@ -196,27 +196,27 @@
           // Create main container
           const customUI = el('div').child([
             el('p')
-              .text('Halo! Ada yang bisa saya bantu?')
+              .text('Hello! How can I help you?')
               .css({'margin': '0 0 8px 0', 'font-weight': '500'}),
             buttonGroup
           ]);
           
-          // Return sebagai el.js object
+          // Return as el.js object
           return {
             el: customUI
           };
           */
           
           // ============================================
-          // CONTOH 3: Random Response dari Array
+          // EXAMPLE 3: Random Response from Array
           // ============================================
           /*
           const responses = [
-            "Menarik sekali! Ceritakan lebih banyak.",
-            "Saya mengerti. Ada yang lain ingin ditanyakan?",
-            "Baik, saya catat dulu ya.",
-            "Terima kasih telah berbagi! 😊",
-            "Hmm, perlu saya pikirkan dulu..."
+            "That's interesting! Tell me more.",
+            "I understand. Anything else you'd like to ask?",
+            "Okay, I've noted that down.",
+            "Thanks for sharing! 😊",
+            "Hmm, let me think about that..."
           ];
           const randomResponse = responses[Math.floor(Math.random() * responses.length)];
           return randomResponse;

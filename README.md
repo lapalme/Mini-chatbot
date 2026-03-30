@@ -4,7 +4,7 @@
 
 A modern chat interface application built with **el.js** - a lightweight, chainable DOM manipulation library. Features WhatsApp-inspired design with dual-mode support (full-page and popup).
 
-![Chat UI App](images/chatui.png)
+![Chat UI Preview](image/chat-ui.png)
 
 ## 📝 About
 

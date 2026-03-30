@@ -404,7 +404,7 @@ const ChatUI = function(config = {}) {
                 } catch (error) {
                     console.error('Error in onChat callback:', error);
                     hideTypingIndicator();
-                    responseText = config.retryMessage || "Maaf, terjadi kesalahan. Silakan coba lagi.";
+                    responseText = config.retryMessage || "Sorry, an error occurred. Please try again.";
                 }
             } else {
                 // No onChat callback, use built-in responses
