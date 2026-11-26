@@ -162,7 +162,7 @@ const ChatUI = function(config = {}) {
         });
 
     const statusText = el('p')
-        .text('Online')
+        .text('En ligne')
         .css({
             'margin': '5px 0 0 0',
             'font-size': '13px',
@@ -196,7 +196,7 @@ const ChatUI = function(config = {}) {
 
     const messageInput = el('input')
         .type('text')
-        .placeholder('Type your message...')
+        .placeholder('Je vous écoute...')
         .css({
             'flex': '1',
             'padding': '12px 16px',
@@ -328,7 +328,7 @@ const ChatUI = function(config = {}) {
             })
             .text(message.time);
 
-        messageContent.child(messageMeta);
+        // messageContent.child(messageMeta);
         messageWrapper.child(messageContent);
         
         return messageWrapper;
@@ -652,14 +652,14 @@ const ChatUI = function(config = {}) {
                     'margin': '0 0 10px 0',
                     'color': '#666'
                 })
-                .text('Welcome to Chat!');
+                .text('Bienvenue!');
 
             const subtitle = el('p')
                 .css({
                     'margin': '0',
                     'font-size': '14px'
                 })
-                .text('Start a conversation by typing a message below.');
+                .text('Vous pouvez tout me dire');
 
             emptyMessage.child([icon, title, subtitle]);
             messagesContainer.el.appendChild(emptyMessage.get());
