@@ -72,7 +72,7 @@
           .text(patron.join(" ")+" : "+reponses.join(" | "))
         )
       }
-      fs.child([el("legend").text("Modèles et réponses"),ol]);     
+      fs.child([el("legend").text("Motifs et réponses"),ol]);     
       // Initialize the chat app with custom colors
       document.getElementById("patrons").appendChild(fs.get());
       const chatApp = new ChatUI(chatConfig);

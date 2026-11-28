@@ -23,7 +23,7 @@ const patrons = [
                "Tu m'en diras tant"]],
     [["*","python|lisp|javascript","*"], ["Alors tu sais programmer"]],
     [["*","mère|père|frère|soeur","*"],  ["Dis-m'en plus sur ta famille"]],
-    [["je","ne","suis","pas","*X"],      ["Pourquoi n'es tu pas *X ?"]],
+    [["*","je","ne","suis","pas","*X"],      ["Pourquoi n'es tu pas *X ?"]],
     [["*"],      ["Je ne te suis pas très bien",
                   "Ça alors",
                   "C'est intéressant, continue"]]

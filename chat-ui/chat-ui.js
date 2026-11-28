@@ -271,7 +271,7 @@ const ChatUI = function(config = {}) {
             .css({
                 'display': 'flex',
                 'margin-bottom': '15px',
-                'flex-direction': message.isUser ? 'row-reverse' : 'row'
+                'flex-direction': message.isUser ? 'row' : 'row-reverse'
             });
 
         const messageContent = el('div')
