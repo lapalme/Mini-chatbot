@@ -196,7 +196,7 @@ const ChatUI = function(config = {}) {
 
     const messageInput = el('input')
         .type('text')
-        .placeholder('Je vous écoute...')
+        .placeholder("Je t'écoute...")
         .css({
             'flex': '1',
             'padding': '12px 16px',
@@ -353,6 +353,10 @@ const ChatUI = function(config = {}) {
 
         messages.push(userMessage);
         conversationHistory.push({ role: 'user', text: text });
+        if (text.toLowerCase()=="bonsoir"){ // HACK to stop the conversation...
+            messageInput.placeholder("Au plaisir de discuter une autre fois!")
+            messageInput.el.setAttribute("readonly",true)
+        }                      
         messageInput.el.value = '';
         renderMessages();
 
@@ -659,7 +663,7 @@ const ChatUI = function(config = {}) {
                     'margin': '0',
                     'font-size': '14px'
                 })
-                .text('Vous pouvez tout me dire');
+                .text('Tu peux tout me dire, je ne retiens rien');
 
             emptyMessage.child([icon, title, subtitle]);
             messagesContainer.el.appendChild(emptyMessage.get());
